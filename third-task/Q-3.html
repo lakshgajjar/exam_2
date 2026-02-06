@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Grade System</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #43cea2, #185a9d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      width: 320px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #185a9d;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #185a9d;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0f3c6d;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Student Grade</h2>
+
+    <input type="text" id="name" placeholder="Enter student name">
+    <input type="number" id="marks" placeholder="Enter marks">
+
+    <button onclick="assignGrade()">Check Grade</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function assignGrade() {
+
+      let student = {
+        name: document.getElementById("name").value,
+        marks: Number(document.getElementById("marks").value),
+        grade: ""
+      };
+      if (student.marks >= 90) {
+        student.grade = "A";
+      } else if (student.marks >= 75) {
+        student.grade = "B";
+      } else if (student.marks >= 50) {
+        student.grade = "C";
+      } else {
+        student.grade = "F";
+      }
+      document.getElementById("result").innerText =
+        student.name + "'s Grade: " + student.grade;
+    }
+  </script>
+
+</body>
+</html>

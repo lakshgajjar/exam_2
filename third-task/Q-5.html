@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Async Loading Example</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .box {
+      background: #ffffff;
+      padding: 30px;
+      width: 300px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    #message {
+      font-size: 20px;
+      font-weight: bold;
+      color: #007bff;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 18px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Async Example</h2>
+    <div id="message">Click Start</div>
+    <button onclick="loadData()">Start</button>
+  </div>
+
+  <script>
+    function loadData() {
+
+      document.getElementById("message").innerText = "Loading...";
+
+      setTimeout(function () {
+        document.getElementById("message").innerText = "Data Loaded";
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
